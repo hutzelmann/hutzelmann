@@ -8,6 +8,7 @@ I teach and research security, building the small tools I wish existed along the
 - 1⭐ **[glassbox-ctf](https://github.com/hutzelmann/glassbox-ctf)**: Learn hacking by seeing what’s happening at the victim
 - 10⭐ **[thesis-proposal-skills](https://github.com/hutzelmann/thesis-proposal-skills)**: Write a convincing thesis proposal with support from AI
 - 2⭐ **[compact-latex-article](https://github.com/hutzelmann/compact-latex-article)**: Minimal LaTeX document class for clean, compact articles with IDE and CI/CD integration
+- **[exam-countdown](https://github.com/hutzelmann/exam-countdown)**: A full-screen exam timer for a tablet, readable from the back row
 
 ### Made for my university
 
