@@ -1,6 +1,6 @@
 {
   "user": "hutzelmann",
-  "exclude": ["hutzelmann", "security.science"],
+  "exclude": ["hutzelmann", "hutzelmann.github.io", "security.science"],
   "sections": [
     { "id": "tools", "topic": null, "style": "bullets" },
     { "id": "university", "topic": "thi", "style": "bullets" },
