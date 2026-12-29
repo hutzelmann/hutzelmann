@@ -9,6 +9,8 @@ I teach and research security, building the small tools I wish existed along the
 - 11⭐ **[thesis-proposal-skills](https://github.com/hutzelmann/thesis-proposal-skills)**: Write a convincing thesis proposal with support from AI
 - 2⭐ **[compact-latex-article](https://github.com/hutzelmann/compact-latex-article)**: Minimal LaTeX document class for clean, compact articles with IDE and CI/CD integration
 - 2⭐ **[exam-countdown](https://github.com/hutzelmann/exam-countdown)**: A full-screen exam timer for a tablet, readable from the back row
+- **[difftych](https://github.com/hutzelmann/difftych)**: See what changed between two PDFs, from their text and drawings instead of pixels
+- **[sectile](https://github.com/hutzelmann/sectile)**: See every page of a PDF at once, in a zoomable grid under its chapter headings
 
 ### Made for my university
 
