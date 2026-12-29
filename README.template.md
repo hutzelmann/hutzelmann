@@ -1,7 +1,7 @@
 # You are allowed to look inside
 
 I teach and research security, building the small tools I wish existed along the way.
-[Publications](https://scholar.google.com/citations?user=apK2wVsAAAAJ) · {{total_stars}}⭐ across my repos.
+[Projects at a glance](https://hutzelmann.github.io/) · [Publications](https://scholar.google.com/citations?user=apK2wVsAAAAJ) · {{total_stars}}⭐ across my repos.
 
 ### Made because I needed them
 
