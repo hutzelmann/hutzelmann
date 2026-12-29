@@ -1,0 +1,30 @@
+name: Check
+on: [pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    name: Profile page renders
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Fetch repository data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh repo list hutzelmann --limit 100 \
+            --json name,description,stargazerCount,isPrivate,isFork,repositoryTopics,parent \
+            > "$RUNNER_TEMP/repos.json"
+      - name: Render without committing
+        run: |
+          python3 scripts/generate.py "$RUNNER_TEMP/repos.json" > "$RUNNER_TEMP/README.md"
+          if grep -q '—' "$RUNNER_TEMP/README.md"; then
+            echo "Rendered page contains an em-dash." >&2
+            exit 1
+          fi
