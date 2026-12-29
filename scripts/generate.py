@@ -114,18 +114,18 @@ def render_bullets(repos, user):
     )
 
 
-def render_upstream(repos, user, links):
-    """One bullet per fork: the upstream's name, linked to the fork.
+def render_upstream(repos, user, links=None):
+    """One bullet per fork: the upstream's name, linked to the author's work.
 
-    The name credits the project; the link lands on the fork, where the work
-    is. Where the fork does not show it (say, the patch sits in an open pull
-    request), `links` in the config maps the repo name to a better URL. No
-    star count: a count in front of someone else's repo name reads as
-    that repo's count. The fork's own stars still reach the intro total.
+    The name credits the project; the link lands on the fork, unless `links`
+    maps the fork's name to a URL that shows the work better, such as a pull
+    request. No star count: a count in front of someone else's repo name reads
+    as that repo's count. The fork's own stars still reach the intro total.
     """
+    links = links or {}
     lines = []
     for r in repos:
-        url = links.get(r["name"]) or repo_url(user, r)
+        url = links.get(r["name"], repo_url(user, r))
         lines.append(bullet(upstream_of(r), url, r["description"]))
     return "\n".join(lines)
 
@@ -152,16 +152,6 @@ def render(template, config, repos):
     """
     user = config["user"]
     buckets = assign(repos, config["sections"], config["exclude"])
-    links = config.get("links", {})
-    forked = {
-        r["name"]
-        for s in config["sections"]
-        if s["style"] == "upstream"
-        for r in buckets[s["id"]]
-    }
-    unknown = sorted(set(links) - forked)
-    if unknown:
-        raise ValueError(f"links names no listed fork: {', '.join(unknown)}")
     output = template.replace("{{total_stars}}", str(total_stars(repos)))
     for section in config["sections"]:
         sid = section["id"]
@@ -171,7 +161,7 @@ def render(template, config, repos):
         ordered = sort_bucket(buckets[sid], config["featured"].get(sid, []))
         if ordered:
             style = section["style"]
-            extra = (links,) if style == "upstream" else ()
+            extra = (config.get("links"),) if style == "upstream" else ()
             block = RENDERERS[style](ordered, user, *extra)
             if "heading" in section:
                 block = f"### {section['heading']}\n\n{block}"
