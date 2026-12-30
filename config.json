@@ -3,13 +3,15 @@
   "exclude": ["hutzelmann", "hutzelmann.github.io", "security.science"],
   "links": { "Tiny4Linux": "https://github.com/OpenFoxes/Tiny4Linux/pull/169" },
   "sections": [
+    { "id": "teaching", "topic": "teaching", "style": "bullets" },
     { "id": "tools", "topic": null, "style": "bullets" },
     { "id": "university", "topic": "thi", "style": "bullets" },
     { "id": "forks", "forks": true, "heading": "Made by others, patched by me", "style": "upstream" },
     { "id": "thesis", "topic": "masters-thesis", "style": "inline" }
   ],
   "featured": {
-    "tools": ["glassbox-ctf"],
+    "teaching": ["glassbox-ctf", "thesis-proposal-skills"],
+    "tools": [],
     "university": [],
     "forks": [],
     "thesis": ["macke", "klee", "TargetedSearchStandalone", "opt-delete", "bitcode-kaleidoscope"]
