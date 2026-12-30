@@ -1,6 +1,6 @@
 {
   "user": "hutzelmann",
-  "exclude": ["hutzelmann", "hutzelmann.github.io", "security.science"],
+  "exclude": ["hutzelmann", "hutzelmann.github.io", ".github", "security.science"],
   "links": { "Tiny4Linux": "https://github.com/OpenFoxes/Tiny4Linux/pull/169" },
   "sections": [
     { "id": "teaching", "topic": "teaching", "style": "bullets" },
